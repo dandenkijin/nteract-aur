@@ -1,0 +1,17 @@
+#!/bin/bash
+
+post_install() {
+  cat <<-'EOF' > /usr/bin/nteract
+#!/bin/bash
+
+if [ "$XDG_SESSION_TYPE" = "wayland" ]; then
+  # Wayland-specific execution or flags can go here
+  exec /opt/nteract/nteract --ozone-platform=wayland "$@"
+else
+  # Fallback or X11 execution
+  exec /opt/nteract/nteract "$@"
+fi
+EOF
+
+chmod +x /usr/bin/nteract
+}
